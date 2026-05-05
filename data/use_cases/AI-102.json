@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Choisir entre Azure OpenAI et Azure AI Services pour une application de NLP",
+    "content": "Une équipe veut intégrer une fonctionnalité d'analyse de sentiment dans leur application CRM. Ils n'ont pas de données d'entraînement personnalisées. La solution recommandée est Azure AI Language (anciennement Text Analytics), qui fait partie d'Azure AI Services. Azure AI Language offre l'analyse de sentiment, l'extraction d'entités nommées (NER), la détection de langue et la classification de texte out-of-the-box sans entraînement. Azure OpenAI avec GPT-4 peut aussi faire du NLP mais est plus coûteux et moins optimisé pour des tâches NLP classiques. Règle : utiliser des services spécialisés (Language, Vision, Speech) quand la tâche est standard. Utiliser Azure OpenAI quand on a besoin de raisonnement complexe, de génération de texte ou de RAG.",
+    "tags": ["NLP", "sentiment", "AI Language", "Azure OpenAI", "AI Services"]
+  },
+  {
+    "title": "Construire un chatbot avec Azure AI",
+    "content": "Une banque veut un chatbot pour répondre aux questions fréquentes sur ses produits. Architecture : 1) Azure Bot Service comme framework de chatbot. 2) Azure AI Language – Question Answering (anciennement QnA Maker) pour les FAQ structurées. 3) Azure OpenAI GPT-4o pour les questions complexes nécessitant du raisonnement. 4) Azure AI Search pour la base de connaissances (RAG). 5) Azure Communication Services pour l'intégration Teams/web. Concept clé : Question Answering = base de connaissances structurée (paires Q&R). Azure OpenAI = génération libre. Pour les examens AI-102 : connaître la différence entre Custom Question Answering et CLU (Conversational Language Understanding).",
+    "tags": ["chatbot", "Bot Service", "QnA", "Azure OpenAI", "AI Search", "RAG"]
+  },
+  {
+    "title": "Détecter les anomalies dans une série temporelle IoT",
+    "content": "Une usine collecte des données de capteurs (température, pression) toutes les secondes. Elle veut détecter automatiquement les anomalies. Solution : Azure Anomaly Detector (part of Azure AI Services). L'Anomaly Detector analyse les séries temporelles et identifie les points aberrants, les changements de tendance et les anomalies de saison. Il ne nécessite pas de dataset labellisé (unsupervised). Pour des cas plus complexes : Azure Machine Learning avec des modèles custom. Azure Stream Analytics peut filtrer les données en temps réel et appeler Anomaly Detector. Astuce examen : Anomaly Detector = séries temporelles + pas de labels. Custom Vision = classification d'images. Azure ML = modèles custom.",
+    "tags": ["anomaly-detection", "IoT", "time-series", "AI Services", "Stream Analytics"]
+  },
+  {
+    "title": "Implémenter la Responsible AI dans un système de recommandation",
+    "content": "Une plateforme de recrutement utilise un modèle ML pour classer les CVs. L'équipe veut s'assurer que le modèle n'est pas biaisé. Outils Azure : 1) Azure Machine Learning – Responsible AI dashboard : analyse de fairness, d'erreurs et d'explicabilité. 2) Interpretability : SHAP values pour comprendre pourquoi le modèle prend une décision. 3) Fairlearn : détecter et atténuer les biais par groupe démographique. 4) Azure Content Safety : filtrer les contenus inappropriés dans les sorties de LLM. Principes Responsible AI Microsoft : Fairness, Reliability & Safety, Privacy & Security, Inclusiveness, Transparency, Accountability. Pour AI-900 : mémoriser les 6 principes.",
+    "tags": ["responsible-AI", "fairness", "bias", "explainability", "Azure ML"]
+  }
+]

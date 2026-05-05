@@ -1,0 +1,27 @@
+# Azure Cert Coach – Dépendances Python
+
+# LLM & Embeddings
+openai>=1.30.0
+azure-identity>=1.16.0
+
+# Azure AI Search (vector store)
+azure-search-documents>=11.6.0
+
+# Azure Blob Storage
+azure-storage-blob>=12.20.0
+
+# Web scraping Microsoft Learn
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=5.2.0
+
+# UI
+streamlit>=1.35.0
+streamlit-chat>=0.1.1
+
+# Utilitaires
+python-dotenv>=1.0.0
+tiktoken>=0.7.0
+tenacity>=8.3.0
+rich>=13.7.0
+pydantic>=2.7.0

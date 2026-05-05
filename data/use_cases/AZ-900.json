@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Choisir la redondance de stockage appropriée",
+    "content": "Une entreprise de e-commerce stocke ses images produits dans Azure Blob Storage. Elle veut une haute disponibilité mais à moindre coût, sans nécessité de réplication géographique. Elle opère uniquement en Europe de l'Ouest. La solution recommandée est Zone-Redundant Storage (ZRS). ZRS réplique les données sur 3 zones de disponibilité dans la même région. Contrairement à LRS (une seule zone) qui ne protège pas contre une panne de datacenter, et à GRS (réplication dans une autre région) qui est plus coûteux sans apporter de valeur ici. LRS = 3 copies dans 1 datacenter. ZRS = 3 copies dans 3 zones différentes. GRS/GZRS = réplication dans une deuxième région à 500km min. Pour les données critiques avec exigences de reprise après sinistre géographique, utiliser GRS ou GZRS.",
+    "tags": ["storage", "redundancy", "ZRS", "LRS", "GRS", "blob"]
+  },
+  {
+    "title": "Migrer une application vers des conteneurs avec Azure Container Apps",
+    "content": "Une startup a une API Node.js monolithique. Elle souhaite la containeriser et la déployer sans gérer d'infrastructure Kubernetes. La solution est Azure Container Apps (ACA). ACA abstrait Kubernetes et gère automatiquement le scaling (y compris scale-to-zero). Comparé à AKS : ACA est serverless et plus simple, mais moins configurable. Comparé à App Service : ACA supporte nativement les conteneurs et le scaling basé sur les événements (KEDA). Cas d'usage ACA : microservices, APIs, jobs background. Ne pas confondre avec Azure Container Instances (ACI) qui est pour des conteneurs isolés sans orchestration.",
+    "tags": ["containers", "ACA", "AKS", "ACI", "kubernetes", "serverless"]
+  },
+  {
+    "title": "Sécuriser l'accès à Azure Key Vault depuis une application",
+    "content": "Un développeur a une application déployée sur Azure App Service qui doit lire des secrets dans Azure Key Vault. La meilleure pratique est d'utiliser une Managed Identity (identité managée). Étapes : 1) Activer la System-Assigned Managed Identity sur l'App Service. 2) Accorder le rôle 'Key Vault Secrets User' à cette identité sur le Key Vault. 3) Dans le code, utiliser DefaultAzureCredential (SDK Azure Identity). Avantage : aucune clé ou secret dans le code. Ne JAMAIS stocker des clés API dans le code source ou les variables d'env en clair. Azure RBAC est préféré aux Access Policies (déprécié pour les nouveaux Key Vaults).",
+    "tags": ["security", "keyvault", "managed-identity", "RBAC", "app-service"]
+  },
+  {
+    "title": "Optimiser les coûts des Virtual Machines Azure",
+    "content": "Une entreprise a des VMs qui tournent 24/7 mais ne sont utilisées qu'en semaine (heures ouvrées). Pour réduire les coûts : 1) Azure Reserved Instances : engagement 1 ou 3 ans, économie jusqu'à 72%. Idéal pour les charges stables. 2) Azure Spot VMs : capacité excédentaire à -90%, mais peut être interrompue. Idéal pour les workloads tolérants aux interruptions (batch, CI/CD). 3) Azure Hybrid Benefit : utiliser les licences Windows Server ou SQL Server existantes. 4) Deallocate les VMs la nuit via Azure Automation ou Azure DevTest Labs. Astuce examen : Reserved = prévisible + long terme. Spot = interruptible + pas critique. Pay-as-you-go = flexible + court terme.",
+    "tags": ["cost", "VM", "reserved-instances", "spot", "hybrid-benefit", "optimization"]
+  },
+  {
+    "title": "Implémenter la haute disponibilité pour une application web",
+    "content": "Une application web critique doit avoir un SLA > 99.9%. Architecture recommandée : 1) Azure Load Balancer ou Application Gateway devant plusieurs instances. 2) VMs dans un Availability Set (2 VMs min) pour un SLA de 99.95%, ou dans des Availability Zones (3 zones) pour 99.99%. 3) Azure SQL avec zone-redundant configuration ou geo-replication. 4) Azure CDN pour les assets statiques. Différence clé pour l'examen : Availability Set = protection contre les pannes matérielles dans un datacenter (fault domains + update domains). Availability Zone = protection contre la panne d'un datacenter entier.",
+    "tags": ["HA", "availability-set", "availability-zone", "SLA", "load-balancer"]
+  }
+]
